@@ -57,7 +57,10 @@ Breathe, Focus). They share:
 
 Capacitor wraps the same web build. `android.yml` builds the APK on every
 push to `main` and attaches it to the `<app>-latest` Release (a fixed URL).
-The version comes from the workflow run number. Builds are signed with the
+The version is hardcoded for now (`versionCode 1`, `versionName "1.0"` in
+`android/app/build.gradle`), so every APK has the same version. PR #1 makes
+it come from the workflow run number; update this once it merges. Builds are
+signed with the
 suite's one release key when the four `ANDROID_KEYSTORE_*` repository
 secrets are set, otherwise with a throwaway debug key (and then an update
 can't install over the previous APK: the user has to back up, uninstall,
